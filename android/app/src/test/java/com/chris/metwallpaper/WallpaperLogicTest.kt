@@ -6,7 +6,9 @@ import com.chris.metwallpaper.model.RotationOrder
 import com.chris.metwallpaper.wallpaper.BitmapCropper
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.nio.file.Files
 import kotlin.random.Random
 
 class WallpaperLogicTest {
@@ -40,5 +42,21 @@ class WallpaperLogicTest {
         val b1 = Artwork("1", "cma", "Cleveland", "T3", "A3", "", "", "u3", "u3", "", 100, 200)
         val out = ArtworkRepository.interleaveArtworks(listOf(listOf(a1, a2, a1), listOf(b1)), 4)
         assertEquals(listOf("met:1", "cma:1", "met:2"), out.map { "${it.source}:${it.id}" })
+    }
+
+    @Test
+    fun deleteDirectoryContentsRemovesCachedImages() {
+        val dir = Files.createTempDirectory("og_cache_test").toFile()
+        try {
+            val f1 = dir.resolve("met_1.jpg").apply { writeText("img1") }
+            val sub = dir.resolve("nested").apply { mkdirs() }
+            val f2 = sub.resolve("cma_2.jpg").apply { writeText("img2") }
+            val deleted = ArtworkRepository.deleteDirectoryContents(dir)
+            assertEquals(2, deleted)
+            assertTrue(!f1.exists() && !f2.exists())
+            assertTrue(dir.listFiles().isNullOrEmpty())
+        } finally {
+            dir.deleteRecursively()
+        }
     }
 }

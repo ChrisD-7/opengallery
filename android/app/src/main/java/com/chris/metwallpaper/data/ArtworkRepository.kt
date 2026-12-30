@@ -58,12 +58,21 @@ class ArtworkRepository(context: Context) {
         currentIndex = 0
     }
 
-    fun resetToStarterCatalog() {
+    fun clearCachedImages(): Int {
+        var deleted = 0
+        deleted += deleteDirectoryContents(File(appContext.cacheDir, "wallpapers"))
+        deleted += deleteDirectoryContents(File(appContext.cacheDir, "image_cache"))
+        return deleted
+    }
+
+    fun resetToStarterCatalog(): Int {
         if (customCatalogFile.exists()) {
             customCatalogFile.delete()
         }
+        val deleted = clearCachedImages()
         cachedCatalog = null
         currentIndex = 0
+        return deleted
     }
 
     var preferredQuery: String
@@ -119,6 +128,20 @@ class ArtworkRepository(context: Context) {
 
         @Volatile
         private var cachedCatalog: List<Artwork>? = null
+
+        fun deleteDirectoryContents(dir: File): Int {
+            if (!dir.exists() || !dir.isDirectory) return 0
+            var count = 0
+            dir.listFiles()?.forEach { child ->
+                if (child.isDirectory) {
+                    count += deleteDirectoryContents(child)
+                    child.delete()
+                } else if (child.delete()) {
+                    count++
+                }
+            }
+            return count
+        }
 
         fun parseCatalogJson(jsonText: String): List<Artwork> {
             val array = JSONArray(jsonText)

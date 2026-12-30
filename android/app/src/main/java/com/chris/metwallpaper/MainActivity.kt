@@ -259,11 +259,21 @@ private fun OpenGalleryScreen() {
                     }
                 },
                 onResetStarter = {
-                    repo.resetToStarterCatalog()
+                    val removed = repo.resetToStarterCatalog()
+                    runCatching {
+                        val loader = coil3.SingletonImageLoader.get(context)
+                        loader.memoryCache?.clear()
+                        loader.diskCache?.clear()
+                    }
                     catalog = repo.loadCatalog()
                     currentIndex = 0
                     scope.launch {
-                        snackbarHostState.showSnackbar("Restored curated starter gallery")
+                        val msg = if (removed > 0) {
+                            "Gallery reset and $removed cached images deleted"
+                        } else {
+                            "Gallery reset and cached images deleted"
+                        }
+                        snackbarHostState.showSnackbar(msg)
                     }
                 },
             )
