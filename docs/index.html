@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenGallery — Open-Access Museum Wallpapers for Android</title>
-  <meta name="description" content="Curate public-domain paintings from The Met, Cleveland Museum of Art, Library of Congress, and Smithsonian by your taste, and rotate your Android wallpaper automatically.">
+  <title>OpenGallery</title>
+  <meta name="description" content="Public-domain paintings from four museums, rotated on your Android lock and home screen.">
   <link rel="stylesheet" href="font.css">
   <link rel="stylesheet" href="menu.css">
   <link rel="stylesheet" href="opening.css">
@@ -17,29 +17,30 @@
   <section class="ts-showcase">
     <nav class="menu" data-ts-menu aria-label="Primary">
       <a href="index.html" rel="home" data-ts-home>OpenGallery</a>
-      <a href="#curator">Curator</a>
+      <a href="#collection">Collection</a>
       <a href="#sources">Sources</a>
-      <a href="#pipeline">Pipeline</a>
       <a href="#install">Install</a>
       <a href="https://github.com/ChrisD-7/opengallery" data-ts-keep target="_blank" rel="noopener">GitHub</a>
     </nav>
 
-    <h1 class="title">Open museum art</h1>
+    <h1 class="title">Paintings for your phone</h1>
 
     <p class="context">
-      Curate public-domain paintings from The Met, Cleveland Museum of Art, Library of Congress, and Smithsonian by your taste, then rotate your Home and Lock screen automatically.
+      Public-domain works from four museums, rotated on your Android lock and home screen.
     </p>
 
     <div class="work">
-      <figure class="hero-frame">
-        <img
-          id="hero-img"
-          src="https://images.metmuseum.org/CRDImages/ep/web-large/DP-43051-001.jpg"
-          alt="Madonna and Child Enthroned with Saints by Raphael"
-          loading="eager"
-        >
-        <figcaption id="hero-caption">
-          <span id="hero-title">Madonna and Child Enthroned with Saints</span>
+      <figure class="hero-work">
+        <a id="hero-link" href="https://www.metmuseum.org/art/collection/search/437373" target="_blank" rel="noopener">
+          <img
+            id="hero-img"
+            src="https://images.metmuseum.org/CRDImages/ep/web-large/DP265692.jpg"
+            alt="Giuliano de' Medici (1479–1516), Duke of Nemours by Raphael"
+            loading="eager"
+          >
+        </a>
+        <figcaption class="hero-caption">
+          <span id="hero-title">Giuliano de' Medici (1479–1516), Duke of Nemours</span>
           <span id="hero-meta">Raphael · The Met</span>
         </figcaption>
       </figure>
@@ -52,172 +53,83 @@
     </div>
   </section>
 
-  <main class="ts-flow">
+  <main class="page">
 
-    <section class="piece-2" aria-labelledby="scope-heading">
-      <div class="work">
-        <div class="stat-grid">
-          <div class="stat-card">
-            <span class="stat-num">4</span>
-            <span class="stat-label">National &amp; museum APIs</span>
+    <section id="collection" class="section" aria-labelledby="collection-heading">
+      <div class="section-head">
+        <h2 id="collection-heading" class="section-title">Collection</h2>
+        <div class="filter-bar">
+          <div class="source-tabs" role="group" aria-label="Filter by museum">
+            <button type="button" class="tab active" data-source="all">All</button>
+            <button type="button" class="tab" data-source="met">The Met</button>
+            <button type="button" class="tab" data-source="cma">Cleveland</button>
+            <button type="button" class="tab" data-source="loc">Library of Congress</button>
+            <button type="button" class="tab" data-source="smithsonian">Smithsonian</button>
           </div>
-          <div class="stat-card">
-            <span class="stat-num">28</span>
-            <span class="stat-label">Starter portrait masterworks</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">0 MB</span>
-            <span class="stat-label">Images stored in Git</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">CC0</span>
-            <span class="stat-label">Verified public domain</span>
-          </div>
+          <label for="curator-search" class="sr-only">Filter by artist or title</label>
+          <input id="curator-search" class="search-line" type="search" placeholder="Filter by artist or title">
         </div>
       </div>
-      <div class="context">
-        <h2 id="scope-heading" class="subhead">Curated to fit vertical screens</h2>
-        <p>
-          Instead of cropping wide landscapes into narrow phone frames, OpenGallery filters for portrait-aspect works and downloads full-resolution JPEGs directly from each museum's open-access CDN.
-        </p>
-      </div>
+
+      <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+      <p id="collection-note" class="quiet-note"></p>
     </section>
 
-    <section id="curator" class="piece-3" aria-labelledby="curator-heading">
-      <div class="work">
-        <div class="curator-panel">
-          <div class="curator-head">
-            <div>
-              <h2 id="curator-heading" class="subhead">Try the collection filter</h2>
-              <p class="muted">Filter the live starter catalog by museum or artist, just like the Android Taste Curator.</p>
-            </div>
-            <div class="curator-search-wrap">
-              <label for="curator-search" class="sr-only">Filter artworks by artist or title</label>
-              <input id="curator-search" type="search" placeholder="Search Raphael, Rembrandt, Portrait...">
-            </div>
-          </div>
-
-          <div class="chip-row" role="group" aria-label="Filter by museum source">
-            <button type="button" class="chip active" data-source="all">All Sources</button>
-            <button type="button" class="chip" data-source="met">The Met</button>
-            <button type="button" class="chip" data-source="cma">Cleveland Museum</button>
-            <button type="button" class="chip" data-source="loc">Library of Congress</button>
-            <button type="button" class="chip" data-source="smithsonian">Smithsonian</button>
-          </div>
-
-          <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
-        </div>
-      </div>
-
-      <div class="action">
-        <p id="curator-status" class="muted">Showing 28 works across 4 collections.</p>
-      </div>
+    <section id="sources" class="section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading" class="section-title">Sources</h2>
+      <ul class="source-list">
+        <li>
+          <a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Metropolitan Museum of Art</a>
+          <span>European paintings and drawings (CC0)</span>
+        </li>
+        <li>
+          <a href="https://www.clevelandart.org/art/collection/search" target="_blank" rel="noopener">Cleveland Museum of Art</a>
+          <span>High-resolution open-access artworks (CC0)</span>
+        </li>
+        <li>
+          <a href="https://www.loc.gov/pictures/" target="_blank" rel="noopener">Library of Congress</a>
+          <span>Prints and photographs (Public Domain)</span>
+        </li>
+        <li>
+          <a href="https://www.si.edu/openaccess" target="_blank" rel="noopener">Smithsonian Institution</a>
+          <span>Museum collections across 19 units (CC0)</span>
+        </li>
+      </ul>
     </section>
 
-    <section id="sources" class="piece-4" aria-labelledby="sources-heading">
-      <h2 id="sources-heading" class="heading">Four open collections, one unified feed</h2>
-      <div class="records">
-        <div class="record-row">
-          <span class="record-name">The Metropolitan Museum of Art</span>
-          <span class="record-meta">CC0 · Collection API v1.1</span>
-          <span class="record-desc">European paintings, Renaissance altarpieces, and master drawings.</span>
+    <section id="install" class="section" aria-labelledby="install-heading">
+      <h2 id="install-heading" class="section-title">Install &amp; Pipeline</h2>
+      <div class="install-grid">
+        <div class="install-col">
+          <p>
+            Pick an artist or movement in the Android app. It queries all four APIs directly, crops to your screen, and rotates on your schedule.
+          </p>
+          <p>
+            Download <a href="https://github.com/ChrisD-7/opengallery/releases/latest/download/opengallery.apk">opengallery.apk</a> and open it on Android, or install over USB:
+          </p>
+          <pre><code>adb install -r opengallery.apk</code></pre>
         </div>
-        <div class="record-row">
-          <span class="record-name">Cleveland Museum of Art</span>
-          <span class="record-meta">CC0 · Open Access API</span>
-          <span class="record-desc">High-resolution print &amp; web JPEGs with verified creator records.</span>
-        </div>
-        <div class="record-row">
-          <span class="record-name">Library of Congress</span>
-          <span class="record-meta">Public Domain · Prints &amp; Photographs</span>
-          <span class="record-desc">Archival engravings, historical portraits, and architectural plates.</span>
-        </div>
-        <div class="record-row">
-          <span class="record-name">Smithsonian Institution</span>
-          <span class="record-meta">CC0 · Open Access API v1.0</span>
-          <span class="record-desc">Paintings, studies, and decorative works across Smithsonian museums.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="piece-5" aria-labelledby="crop-heading">
-      <div class="other">
-        <div class="spec-pill">WorkManager · 15m to 24h · Wi-Fi only</div>
-      </div>
-      <div class="work">
-        <div class="feature-split">
-          <div class="feature-copy">
-            <h2 id="crop-heading" class="subhead">Screen-fit cropping without distortion</h2>
-            <p>
-              Each image is sampled to your phone's exact display metrics and center-cropped on-device via <code>BitmapCropper</code> before being applied through Android's <code>WallpaperManager</code>. Cached files are capped at 15 items so storage stays tiny.
-            </p>
-          </div>
-          <div class="feature-list">
-            <div class="mini-item"><strong>Targets:</strong> Home screen, Lock screen, or Both</div>
-            <div class="mini-item"><strong>Order:</strong> Non-repeating Random or Sequential</div>
-            <div class="mini-item"><strong>Live Taste Search:</strong> Query any artist, movement, or subject inside the app</div>
-          </div>
-        </div>
-      </div>
-      <p class="context">Runs quietly on Android 8.0+ using battery-friendly periodic WorkManager jobs.</p>
-    </section>
-
-    <section class="piece-6" aria-labelledby="compare-heading">
-      <h2 id="compare-heading" class="heading">Built for your taste, not a fixed pack</h2>
-      <div class="work">
-        <div class="compare-box">
-          <h3>Starter Gallery</h3>
-          <p>Ships with 28 curated portrait works ready offline metadata-wise — tap any card or enable Auto-Rotate immediately.</p>
-        </div>
-      </div>
-      <div class="other">
-        <div class="compare-box">
-          <h3>Custom Curation</h3>
-          <p>Pick presets like <em>Impressionism</em>, <em>Japanese Prints</em>, or <em>Botanical</em>, or type any artist name to rebuild your feed live from all 4 APIs.</p>
-        </div>
-      </div>
-      <p class="context">Reset back to the starter gallery anytime with a single tap.</p>
-    </section>
-
-    <section id="pipeline" class="piece-7" aria-labelledby="pipeline-heading">
-      <div class="work">
-        <div class="pipeline-card">
-          <h2 id="pipeline-heading" class="subhead">Open-source curation pipeline</h2>
-          <p class="muted">
-            Generate your own custom <code>catalog.json</code> locally without committing a single image file to Git:
+        <div class="install-col">
+          <p>
+            Git tracks only metadata and source code, never image files. Regenerate the starter catalog locally:
           </p>
           <pre><code>python pipeline/curate.py \
-  --query "Raphael,Botticelli,Titian,Rembrandt,El Greco" \
+  --query "Raphael,Botticelli,Titian" \
   --sources met,cma,loc,smithsonian \
   --orientation portrait \
-  --limit 28 \
   --out android/app/src/main/res/raw/catalog.json</code></pre>
+          <p class="action-links">
+            <a class="ts-button" href="https://github.com/ChrisD-7/opengallery/releases/latest/download/opengallery.apk">Download APK</a>
+            <a class="text-link" href="https://github.com/ChrisD-7/opengallery" target="_blank" rel="noopener">Source on GitHub</a>
+          </p>
         </div>
-      </div>
-    </section>
-
-    <section id="install" class="piece-8" aria-labelledby="install-heading">
-      <div class="work">
-        <div class="install-steps">
-          <h2 id="install-heading" class="subhead">Install on Android</h2>
-          <ol>
-            <li>Download <strong>opengallery.apk</strong> from the latest GitHub Release.</li>
-            <li>Open the APK on your phone (allow installs from your browser or Files app if prompted), or run <code>adb install -r opengallery.apk</code>.</li>
-            <li>Choose your preferred interval, targets, and custom art themes.</li>
-          </ol>
-        </div>
-      </div>
-      <p class="context">Open-source under the MIT License. Source code, Python pipeline, and signed debug APKs are hosted on GitHub.</p>
-      <div class="action action-row">
-        <a class="ts-button" href="https://github.com/ChrisD-7/opengallery/releases/latest/download/opengallery.apk">Download APK</a>
-        <a class="secondary-link" href="https://github.com/ChrisD-7/opengallery" target="_blank" rel="noopener">View Repository</a>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <span>OpenGallery · Public-domain metadata from The Met, Cleveland Museum of Art, Library of Congress &amp; Smithsonian</span>
+    <span>MIT License · Public-domain artworks (CC0)</span>
     <a href="OFL.txt">Font License (OFL)</a>
   </footer>
 

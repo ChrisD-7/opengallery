@@ -1,9 +1,10 @@
 (() => {
   const grid = document.getElementById("gallery-grid");
-  const statusEl = document.getElementById("curator-status");
+  const noteEl = document.getElementById("collection-note");
   const searchInput = document.getElementById("curator-search");
-  const chips = Array.from(document.querySelectorAll(".chip[data-source]"));
+  const tabs = Array.from(document.querySelectorAll(".tab[data-source]"));
 
+  const heroLink = document.getElementById("hero-link");
   const heroImg = document.getElementById("hero-img");
   const heroTitle = document.getElementById("hero-title");
   const heroMeta = document.getElementById("hero-meta");
@@ -18,6 +19,9 @@
     heroImg.alt = `${item.title} by ${item.artist}`;
     heroTitle.textContent = item.title;
     heroMeta.textContent = `${item.artist || "Unknown"} · ${item.sourceLabel}`;
+    if (heroLink) {
+      heroLink.href = item.objectURL || item.fullImageUrl || item.imageUrl;
+    }
   }
 
   function render() {
@@ -36,47 +40,47 @@
     grid.innerHTML = "";
     const shown = filtered.slice(0, 12);
     shown.forEach((item) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "art-card";
-      btn.addEventListener("click", () => {
-        setHero(item);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      const link = document.createElement("a");
+      link.className = "art-item";
+      link.href = item.objectURL || item.fullImageUrl || item.imageUrl;
+      link.target = "_blank";
+      link.rel = "noopener";
 
       const img = document.createElement("img");
       img.src = item.imageUrl;
       img.alt = item.title;
       img.loading = "lazy";
       img.addEventListener("error", () => {
-        btn.remove();
+        link.remove();
       });
 
-      const meta = document.createElement("div");
-      meta.className = "art-card-meta";
+      const caption = document.createElement("div");
+      caption.className = "art-caption";
 
       const title = document.createElement("span");
-      title.className = "art-card-title";
+      title.className = "art-title";
       title.textContent = item.title;
 
       const sub = document.createElement("span");
-      sub.className = "art-card-sub";
+      sub.className = "art-sub";
       sub.textContent = `${item.artist || "Unknown"} · ${item.sourceLabel}`;
 
-      meta.append(title, sub);
-      btn.append(img, meta);
-      grid.appendChild(btn);
+      caption.append(title, sub);
+      link.append(img, caption);
+      grid.appendChild(link);
     });
 
-    if (statusEl) {
-      statusEl.textContent = `Showing ${shown.length} of ${filtered.length} matching works (${catalog.length} total in starter catalog). Click any painting to preview it in the hero frame.`;
+    if (noteEl) {
+      noteEl.textContent = filtered.length === 0
+        ? "No matching works."
+        : `${shown.length} of ${filtered.length} works shown. Each image links to its museum record.`;
     }
   }
 
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      activeSource = chip.dataset.source || "all";
-      chips.forEach((c) => c.classList.toggle("active", c === chip));
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeSource = tab.dataset.source || "all";
+      tabs.forEach((t) => t.classList.toggle("active", t === tab));
       render();
     });
   });
@@ -98,6 +102,6 @@
       }
     })
     .catch(() => {
-      if (statusEl) statusEl.textContent = "Catalog preview unavailable offline.";
+      if (noteEl) noteEl.textContent = "";
     });
 })();
