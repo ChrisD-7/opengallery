@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Downloaded or cached artwork binaries (never commit images)
+cache/
+downloads/
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Android build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+
+# Taste Skill temporary verification output
+docs/.taste-skill/
